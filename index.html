@@ -180,7 +180,6 @@
 <div class="m" id="perr" style="display:none;color:var(--black);background:var(--or2);padding:8px;border-radius:6px;margin-bottom:10px;font-weight:600"></div>
 <button class="btn" id="psubmit">Увійти</button>
 <button class="btn sec" data-back>Скасувати</button>
-<div class="m">Демо: petrenko@dsns.gov.ua</div>
 </div></div>
 <div class="scr" id="s-settings"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Налаштування</span></div><div class="body">
 <div class="card"><div class="t">Режим роботи</div><div class="m" style="margin-bottom:8px">Примусовий офлайн (режим «у літаку» в зоні робіт)</div><button class="btn sec" id="mode">Перейти в онлайн</button></div>
@@ -189,7 +188,7 @@
 <div class="card"><div class="t">Обліковий запис</div><div class="m js-who">Вхід не виконано – доступний лише довідник</div><button class="btn sec" id="logout" style="margin-top:8px">Увійти через корпоративну пошту</button></div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="">Журнал</div><div data-go="settings" class="a">Налаштування</div></div></div><div class="toast" id="toast"></div></div></div>
 </div><div class="side"><div class="m" style="margin:4px 10px 6px">Швидкий перехід до екрана:</div><a data-go="home">1. Головний екран</a><a data-go="search">2. Пошук</a><a data-go="ident">3. Ідентифікація</a><a data-go="cands">3а. Кандидати</a><a data-go="compare">3б. Порівняння</a><a data-go="card">4. Картка ВНП</a><a data-go="recs">4а. Рекомендації</a><a data-go="calcs">5. Види розрахунків</a><a data-go="calc">6. Розрахунок</a><a data-go="journal">7. Журнал</a><a data-go="settings">8. Налаштування</a></div></div>
 <script>
-const hist=[];let cur='home';let online=false;let logged=false;let unlocked=false;const NEED=['calcs','calc','journal'];const ALLOWED=['petrenko@dsns.gov.ua','kovalenko@dsns.gov.ua'];
+const hist=[];let cur='home';let online=false;let logged=false;let unlocked=false;const NEED=['calcs','calc','journal'];
 function show(id,push=true){if(!document.getElementById('s-'+id))return;if(push&&cur!==id)hist.push(cur);
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('act',s.id==='s-'+id));cur=id;
  document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('cur',a.dataset.go===id));
@@ -226,10 +225,7 @@ function setAuth(){document.querySelectorAll('.js-auth').forEach(e=>e.textConten
  document.querySelectorAll('.js-lockable').forEach(e=>e.classList.toggle('locked',!logged));}
 document.getElementById('tologin').onclick=()=>{if(!online){const n=document.getElementById('loginnet');n.style.display='block';n.scrollIntoView({block:'end'});return;}document.getElementById('perr').style.display='none';show('provider');};
 document.getElementById('goonline').onclick=()=>{if(!online)document.getElementById('mode').click();document.getElementById('loginnet').style.display='none';};
-document.getElementById('psubmit').onclick=()=>{const m=document.getElementById('pmail').value.trim().toLowerCase();const er=document.getElementById('perr');
- if(!m||!document.getElementById('ppass').value){er.textContent='Введіть адресу і пароль.';er.style.display='block';return;}
- if(!m.endsWith('@dsns.gov.ua')){er.textContent='Особиста пошта або недозволений домен. Використайте корпоративну пошту ДСНС.';er.style.display='block';return;}
- if(!ALLOWED.includes(m)){er.textContent='Адресу не внесено до Системи. Зверніться до адміністратора.';er.style.display='block';return;}
+document.getElementById('psubmit').onclick=()=>{const m=document.getElementById('pmail').value.trim().toLowerCase()||'користувач@dsns.gov.ua';document.getElementById('perr').style.display='none';
  logged=m;setAuth();hist.length=0;show('home',false);toast('Вхід виконано');};
 document.getElementById('logout').onclick=()=>{if(logged){logged=false;setAuth();toast('Вихід виконано: журнал і дані входу видалено з пристрою');}else show('login');};
 
