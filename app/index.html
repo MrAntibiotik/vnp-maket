@@ -415,7 +415,7 @@ setAuth();show('home',false);
     document.addEventListener('pointerup',function go(){document.removeEventListener('pointerup',go);
       if(!document.fullscreenElement)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(function(){});},{once:false});
   }
-  if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(function(){});}
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});}
 })();
 </script>
 <script id="splash-js">
