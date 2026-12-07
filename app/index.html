@@ -170,6 +170,16 @@
   .viewer .vnav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:64px;border:0;border-radius:8px;background:rgba(18,14,10,.6);color:#FFF8F4;font-size:34px;cursor:pointer}
   .viewer .prev{left:6px}.viewer .next{right:6px}
   .viewer .vhint{text-align:center;font:400 12px/1.3 var(--txt);opacity:.75;padding:8px 14px calc(10px + env(safe-area-inset-bottom))}
+
+  /* Сторінка поштового сервісу — зовнішня сторінка, тему застосунку не наслідує (завжди світла) */
+  #s-provider{--ink:#090909;--muted:rgba(9,9,9,.65);--line:rgba(9,9,9,.25);color:#090909}
+  #s-provider .status{background:#fff;color:#090909;border-bottom:1px solid rgba(9,9,9,.15)}
+  #s-provider .body{background:#fff}
+  #s-provider .t,#s-provider .m{color:#090909}
+  #s-provider .input{background:#fff;color:#090909;border:1.5px solid rgba(9,9,9,.3)}
+  #s-provider .input::placeholder{color:rgba(9,9,9,.45)}
+  #s-provider .btn{background:var(--or1);color:#090909;border:0}
+  #s-provider .btn.sec{background:transparent;color:#090909;border:1.5px solid #090909}
 </style>
 <style id="app-css">
   html,body{height:100%;margin:0;background:#120E0A;overscroll-behavior:none}
