@@ -174,7 +174,8 @@
   .sv-tools{position:sticky;top:-12px;z-index:5;background:var(--white);margin:-12px -12px 8px;padding:12px 12px 6px;border-bottom:1px solid var(--line)}
   .sv-tools .input{margin-bottom:6px;flex:1 1 auto;width:auto;min-width:0}
   #s-sopv,#s-sopv .body,#s-docs .body{min-width:0;max-width:100%;overflow-x:hidden}
-  .sv-c,.sv-tw,.sv-tools,.sv-meta{max-width:100%;min-width:0}
+  .sv-c,.sv-tw,.sv-meta{max-width:100%;min-width:0}
+  .sv-tools{max-width:none;box-shadow:0 2px 6px rgba(18,14,10,.08)}
   .sv-b{flex:0 0 auto}
   .sv-tools .row{gap:6px}
   .sv-row2{justify-content:space-between}
@@ -199,7 +200,8 @@
   .night .sv-tools{background:var(--black)}
   .night .sv-b,.night .sv-tocl{background:var(--surf);color:var(--ink);border-color:var(--line)}
   .night .sv-img{background:#fff}
-  .tablet .sv-tools{top:-16px;margin:-16px -20px 8px;padding:16px 20px 6px}
+  #s-sopv #sv-body{padding:0 12px 12px}
+  #s-sopv .sv-tools{top:0;margin:0 -12px 8px;padding:12px 12px 6px}
   /* Перегляд зображення на весь екран: жести двома пальцями, подвійний дотик, гортання */
   .viewer{position:absolute;inset:0;z-index:60;background:#120E0A;display:none;flex-direction:column;color:#FFF8F4}
   .viewer.on{display:flex}
