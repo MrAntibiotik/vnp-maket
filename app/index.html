@@ -627,7 +627,7 @@ setAuth();show('home',false);
   C.addEventListener('click',e=>{const im=e.target.closest('.sv-img');if(im&&window.viewerOpen)viewerOpen([im.dataset.src],0,DOC.d.code);});
   function open(id,query){const d=IDX.find(x=>x.id===id);if(!d)return;
     document.getElementById('sv-title').textContent=d.code;
-    document.getElementById('sv-meta').innerHTML='<div class="t">'+esc(d.title)+'</div><div class="m">Затверджено: '+esc(d.appr)+'. Текст перенесено з PDF для читання з телефона; офіційним є оригінал.</div>';
+    document.getElementById('sv-meta').innerHTML='<div class="t">'+esc(d.title)+'</div><div class="m">Затверджено: '+esc(d.appr)+'</div>';
     C.innerHTML='<div class="m">Завантаження…</div>';SQ.value=query||'';CNT.textContent='';show('sopv');
     load(id).then(b=>{DOC={d,b};
       document.getElementById('sv-toc').innerHTML=b.map((x,i)=>x[0]==='h1'||x[0]==='h2'?'<div class="sv-ti '+x[0]+'" data-b="'+i+'">'+esc(x[1])+'</div>':'').join('')||'<div class="m">Заголовків немає.</div>';
