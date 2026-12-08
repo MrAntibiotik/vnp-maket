@@ -160,6 +160,33 @@
   .gal .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
   .gal .dots i.a{background:var(--or1)}
   .tablet .gal .strip{height:300px}
+  /* СОП: перегляд документа з пошуком */
+  .sv-tools{position:sticky;top:-12px;z-index:5;background:var(--white);margin:-12px -12px 8px;padding:12px 12px 6px;border-bottom:1px solid var(--line)}
+  .sv-tools .input{margin-bottom:6px;flex:1}
+  .sv-tools .row{gap:6px}
+  .sv-row2{justify-content:space-between}
+  .sv-b{min-width:44px;min-height:44px;border:1.5px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:700 15px var(--txt);margin-bottom:6px}
+  .sv-toc{min-height:36px;padding:0 12px;margin:0}
+  .sv-tocl{max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:6px;background:#fff}
+  .sv-ti{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;cursor:pointer}
+  .sv-ti.h1{font-weight:700}.sv-ti.h2{padding-left:22px}
+  .sv-meta{margin-bottom:10px}.sv-meta .t{font-weight:700}
+  .sv-c{font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+  .sv-c p{margin:0 0 8px}
+  .sv-c h3{font:700 16px/1.3 var(--txt);margin:14px 0 8px}
+  .sv-c h4{font:700 15px/1.3 var(--txt);margin:12px 0 6px}
+  .sv-c mark,.sv-sn mark{background:var(--or1);color:var(--black);border-radius:2px}
+  .sv-c mark.cur{background:var(--or2);color:#fff;outline:2px solid var(--or2)}
+  .sv-img{display:block;max-width:100%;height:auto;margin:8px auto;background:#fff;border:1px solid var(--line);border-radius:4px;cursor:zoom-in}
+  .sv-tw{overflow-x:auto;margin:6px 0 12px;-webkit-overflow-scrolling:touch}
+  .sv-tw table{border-collapse:collapse;font-size:13px;line-height:1.35;min-width:100%}
+  .sv-tw th,.sv-tw td{border:1px solid var(--line);padding:5px 6px;vertical-align:top;text-align:left;min-width:70px}
+  .sv-tw th{background:var(--soft)}
+  .sv-sn{margin-top:4px}.sv-n{display:inline-block;margin-top:4px}
+  .night .sv-tools{background:var(--black)}
+  .night .sv-b,.night .sv-tocl{background:var(--surf);color:var(--ink);border-color:var(--line)}
+  .night .sv-img{background:#fff}
+  .tablet .sv-tools{top:-16px;margin:-16px -20px 8px;padding:16px 20px 6px}
   /* Перегляд зображення на весь екран: жести двома пальцями, подвійний дотик, гортання */
   .viewer{position:absolute;inset:0;z-index:60;background:#120E0A;display:none;flex-direction:column;color:#FFF8F4}
   .viewer.on{display:flex}
@@ -327,7 +354,7 @@
 <div class="gal" id="cimg"></div>
 </div><div><div class="card kv1" id="ckv"></div>
 <button class="btn" data-go="recs">Рекомендації</button><button class="btn" data-go="calcs">Розрахунок</button>
-<div class="m" id="csrc"></div></div></div></div></div><div class="scr" id="s-docs"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>СОП та документи</span></div><div class="body"><input class="input" id="dq" placeholder="Пошук у документах"><div class="m js-dsec" style="margin:4px 0 6px;font-weight:700;color:var(--ink)">Стандартні операційні процедури ДСНС</div><div class="card click js-doc" data-tag="соп"><div class="t">СОП 10.10-40/ДСНС</div><div class="m">Назва та витяги – заглушка</div></div><div class="card click js-doc" data-tag="соп"><div class="t">СОП 09.30/ДСНС</div><div class="m">Назва та витяги – заглушка</div></div><div class="m js-dsec" style="margin:10px 0 6px;font-weight:700;color:var(--ink)">Стандарти протимінної діяльності</div><div class="card click js-doc" data-tag="стандарт"><div class="t">Національні стандарти протимінної діяльності</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="стандарт imas"><div class="t">Міжнародні стандарти протимінної діяльності (IMAS)</div><div class="m">Перелік – заглушка</div></div><div class="m js-dsec" style="margin:10px 0 6px;font-weight:700;color:var(--ink)">Інші документи</div><div class="card click js-doc" data-tag="настанова інструкція"><div class="t">Настанови та інструкції</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="довідкові gichd"><div class="t">Довідкові матеріали (GICHD тощо)</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="методика розрахунок"><div class="t">Методика розрахунків</div><div class="m">Опис методики Р-1 – Р-6 – заглушка</div></div><div class="stub" id="dnone" style="display:none">Документів не знайдено.</div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-recs"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Рекомендації</span></div><div class="body">
+<div class="m" id="csrc"></div></div></div></div></div><div class="scr" id="s-docs"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>СОП та документи</span></div><div class="body"><input class="input" id="dq" placeholder="Пошук у всіх СОП: назва або текст" autocomplete="off"><div class="m" id="dinfo" style="margin:-4px 0 8px"></div><div class="m js-dsec" style="margin:4px 0 6px;font-weight:700;color:var(--ink)">Стандартні операційні процедури ДСНС</div><div id="dlist"><div class="m">Завантаження переліку…</div></div><div class="m js-dsec" style="margin:10px 0 6px;font-weight:700;color:var(--ink)">Попередні редакції</div><div id="dlist-old"></div><div class="m js-dsec" style="margin:10px 0 6px;font-weight:700;color:var(--ink)">Стандарти протимінної діяльності</div><div class="card click js-doc" data-tag="стандарт"><div class="t">Національні стандарти протимінної діяльності</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="стандарт imas"><div class="t">Міжнародні стандарти протимінної діяльності (IMAS)</div><div class="m">Перелік – заглушка</div></div><div class="m js-dsec" style="margin:10px 0 6px;font-weight:700;color:var(--ink)">Інші документи</div><div class="card click js-doc" data-tag="настанова інструкція"><div class="t">Настанови та інструкції</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="довідкові gichd"><div class="t">Довідкові матеріали (GICHD тощо)</div><div class="m">Перелік – заглушка</div></div><div class="card click js-doc" data-tag="методика розрахунок"><div class="t">Методика розрахунків</div><div class="m">Опис методики Р-1 – Р-6 – заглушка</div></div><div class="stub" id="dnone" style="display:none">Документів не знайдено.</div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-sopv"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span id="sv-title">СОП</span></div><div class="body" id="sv-body"><div class="sv-tools"><div class="row"><input class="input" id="sq" placeholder="Пошук у цьому СОП" autocomplete="off"><button class="sv-b" id="sv-prev" type="button" aria-label="Попередній збіг">▲</button><button class="sv-b" id="sv-next" type="button" aria-label="Наступний збіг">▼</button></div><div class="row sv-row2"><span class="m" id="sv-cnt"></span><button class="sv-b sv-toc" id="sv-tocb" type="button">☰ Зміст</button></div><div id="sv-toc" class="sv-tocl" style="display:none"></div></div><div class="sv-meta" id="sv-meta"></div><div id="sv-c" class="sv-c"></div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-recs"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Рекомендації</span></div><div class="body">
 <div class="warn"><b>ЗАБОРОНЕНО:</b> перелік заборонених дій (заглушка).</div>
 <div class="card"><div class="t">Заходи безпеки</div><div class="m">Текст із відкритого джерела (заглушка). <br>Джерело: СОП 10.10-40/ДСНС, п. —</div></div>
 <div class="card"><div class="t">Дозволені способи знешкодження / знищення</div><div class="m">Текст (заглушка). <br>Джерело: СОП 09.30/ДСНС, п. —</div></div>
@@ -491,11 +518,86 @@ document.getElementById('nighttg').addEventListener('click',e=>{e.stopPropagatio
 setAuth();show('home',false);
 </script>
 <script id="docs-js">
-(function(){const q=document.getElementById('dq');if(!q)return;
-  q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;
-    document.querySelectorAll('#s-docs .js-doc').forEach(c=>{const ok=!v||(c.textContent+' '+c.dataset.tag).toLowerCase().includes(v);c.style.display=ok?'':'none';if(ok)n++;});
-    document.querySelectorAll('#s-docs .js-dsec').forEach(s=>s.style.display=v?'none':'');
-    document.getElementById('dnone').style.display=n?'none':'';});
+/* СОП: перелік, пошук у всіх СОП і в кожному документі (дані — sop/*.json, готує test/build_sop_data.py) */
+(function(){
+  const q=document.getElementById('dq');if(!q)return;
+  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const norm=t=>t.toLowerCase().replace(/[’'ʼ`]/g,"'").replace(/ё/g,'е');
+  let IDX=null;const CACHE={};
+  const getJ=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json();});
+  const load=id=>CACHE[id]?Promise.resolve(CACHE[id]):getJ('sop/'+id+'.json').then(b=>{
+    b.forEach(x=>{if(x[0]==='t')x.s=x[1].map(r=>r.join(' | ')).join('\n');else if(x[0]!=='img')x.s=x[1];});
+    return CACHE[id]=b;});
+  const txt=b=>b.s||'';
+  function card(d,extra){return '<div class="card click js-sop" data-id="'+d.id+'"><div class="t">'+esc(d.code)+' · '+esc(d.title)+'</div>'
+    +'<div class="m">'+esc(d.appr)+'</div>'+(extra||'')+'</div>';}
+  function renderList(){
+    const v=norm(q.value.trim());const info=document.getElementById('dinfo');
+    document.querySelectorAll('#s-docs .js-dsec').forEach(x=>x.style.display=v?'none':'');
+    document.getElementById('dlist-old').style.display=v?'none':'';
+    if(!IDX)return;
+    if(!v){info.textContent='';document.getElementById('dlist').innerHTML=IDX.filter(d=>d.grp==='sop').map(d=>card(d)).join('');
+      document.getElementById('dlist-old').innerHTML=IDX.filter(d=>d.grp==='old').map(d=>card(d)).join('');return;}
+    const byName=IDX.filter(d=>norm(d.code+' '+d.title).includes(v));
+    if(v.length<3){info.textContent='Для пошуку в тексті введіть щонайменше 3 літери.';
+      document.getElementById('dlist').innerHTML=byName.map(d=>card(d)).join('')||'<div class="stub">Документів не знайдено.</div>';return;}
+    info.textContent='Пошук у тексті всіх СОП…';const my=q.value;
+    Promise.all(IDX.map(d=>load(d.id).catch(()=>null))).then(all=>{
+      if(q.value!==my)return;
+      const res=[];let miss=0;
+      IDX.forEach((d,i)=>{const b=all[i];if(!b){miss++;return;}let n=0,first=null;
+        b.forEach(x=>{const t=norm(txt(x));if(!t)return;let p=t.indexOf(v);while(p>=0){n++;if(!first)first={s:txt(x),p};p=t.indexOf(v,p+v.length);}});
+        const nm=byName.includes(d);if(n||nm)res.push({d,n,first,nm});});
+      res.sort((a,b)=>(b.nm-a.nm)||(b.n-a.n));
+      const total=res.reduce((a,r)=>a+r.n,0);
+      info.textContent=res.length?('Знайдено: '+total+' збігів у '+res.length+' документах'+(miss?' (не завантажено документів: '+miss+' — потрібна мережа)':'')):(miss?'Немає мережі: тексти СОП ще не збережено на пристрої.':'');
+      document.getElementById('dlist').innerHTML=res.map(r=>{let sn='';
+        if(r.first){const a=Math.max(0,r.first.p-50),e=r.first.p+v.length;
+          sn='<div class="m sv-sn">'+(a?'…':'')+esc(r.first.s.slice(a,r.first.p))+'<mark>'+esc(r.first.s.slice(r.first.p,e))+'</mark>'+esc(r.first.s.slice(e,e+70))+'…</div>';}
+        return card(r.d,(r.n?'<div class="tag sv-n">'+r.n+' збіг.</div>':'')+sn);}).join('')||'<div class="stub">Нічого не знайдено.</div>';
+    });
+  }
+  let tq;q.addEventListener('input',()=>{clearTimeout(tq);tq=setTimeout(renderList,250);});
+  getJ('sop/index.json').then(j=>{IDX=j;renderList();}).catch(()=>{document.getElementById('dlist').innerHTML='<div class="stub">Перелік СОП недоступний: відкрийте застосунок з мережею хоча б раз.</div>';});
+
+  /* Перегляд документа */
+  const C=document.getElementById('sv-c'),SQ=document.getElementById('sq'),CNT=document.getElementById('sv-cnt'),BODY=document.getElementById('sv-body');
+  let DOC=null,marks=[],mi=-1;
+  function blockHTML(x,i,v){
+    const hl=t=>{if(!v)return esc(t);const n=norm(t);let o='',p=0,k=n.indexOf(v);
+      while(k>=0){o+=esc(t.slice(p,k))+'<mark>'+esc(t.slice(k,k+v.length))+'</mark>';p=k+v.length;k=n.indexOf(v,p);}return o+esc(t.slice(p));};
+    if(x[0]==='img')return '<img class="sv-img" loading="lazy" src="sop/'+x[1]+'" alt="Рисунок з документа" data-src="sop/'+x[1]+'">';
+    if(x[0]==='t')return '<div class="sv-tw"><table>'+x[1].map((r,ri)=>'<tr>'+r.map(c=>(ri?'<td>':'<th>')+hl(c).replace(/\n/g,'<br>')+(ri?'</td>':'</th>')).join('')+'</tr>').join('')+'</table></div>';
+    const tag=x[0]==='h1'?'h3':x[0]==='h2'?'h4':'p';
+    return '<'+tag+' id="sv-b'+i+'">'+hl(x[1])+'</'+tag+'>';
+  }
+  function render(v){
+    C.innerHTML=DOC.b.map((x,i)=>blockHTML(x,i,v)).join('');
+    marks=[...C.querySelectorAll('mark')];mi=-1;
+    CNT.textContent=v?(marks.length?marks.length+' збігів':'Нічого не знайдено'):'';
+    if(marks.length)go(0);
+  }
+  function go(i){if(!marks.length)return;if(mi>=0)marks[mi].classList.remove('cur');mi=(i+marks.length)%marks.length;
+    const m=marks[mi];m.classList.add('cur');CNT.textContent=(mi+1)+' з '+marks.length;
+    const tools=BODY.querySelector('.sv-tools');BODY.scrollTop+=m.getBoundingClientRect().top-BODY.getBoundingClientRect().top-tools.offsetHeight-60;}
+  let ts;SQ.addEventListener('input',()=>{clearTimeout(ts);ts=setTimeout(()=>{const v=norm(SQ.value.trim());render(v.length>=2?v:'');},300);});
+  SQ.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();go(mi+(e.shiftKey?-1:1));}});
+  document.getElementById('sv-next').onclick=()=>go(mi+1);document.getElementById('sv-prev').onclick=()=>go(mi-1);
+  document.getElementById('sv-tocb').onclick=()=>{const t=document.getElementById('sv-toc');t.style.display=t.style.display==='none'?'':'none';};
+  document.getElementById('sv-toc').addEventListener('click',e=>{const a=e.target.closest('[data-b]');if(!a)return;
+    document.getElementById('sv-toc').style.display='none';const el=document.getElementById('sv-b'+a.dataset.b);
+    if(el)BODY.scrollTop+=el.getBoundingClientRect().top-BODY.getBoundingClientRect().top-BODY.querySelector('.sv-tools').offsetHeight-8;});
+  C.addEventListener('click',e=>{const im=e.target.closest('.sv-img');if(im&&window.viewerOpen)viewerOpen([im.dataset.src],0,DOC.d.code);});
+  function open(id,query){const d=IDX.find(x=>x.id===id);if(!d)return;
+    document.getElementById('sv-title').textContent=d.code;
+    document.getElementById('sv-meta').innerHTML='<div class="t">'+esc(d.title)+'</div><div class="m">Затверджено: '+esc(d.appr)+'. Текст перенесено з PDF для читання з телефона; офіційним є оригінал.</div>';
+    C.innerHTML='<div class="m">Завантаження…</div>';SQ.value=query||'';CNT.textContent='';show('sopv');
+    load(id).then(b=>{DOC={d,b};
+      document.getElementById('sv-toc').innerHTML=b.map((x,i)=>x[0]==='h1'||x[0]==='h2'?'<div class="sv-ti '+x[0]+'" data-b="'+i+'">'+esc(x[1])+'</div>':'').join('')||'<div class="m">Заголовків немає.</div>';
+      document.getElementById('sv-toc').style.display='none';
+      const v=norm((query||'').trim());render(v.length>=2?v:'');if(!v)BODY.scrollTop=0;})
+    .catch(()=>{C.innerHTML='<div class="stub">Документ ще не збережено на пристрої. Відкрийте його один раз з мережею — далі він буде доступний без мережі.</div>';});}
+  document.getElementById('s-docs').addEventListener('click',e=>{const c=e.target.closest('.js-sop');if(c)open(c.dataset.id,q.value.trim().length>=3?q.value.trim():'');});
   document.querySelectorAll('#s-docs .js-doc').forEach(c=>c.addEventListener('click',()=>{if(typeof toast==='function')toast('Документ відкриється з пакета даних (заглушка)');}));
 })();
 </script>
