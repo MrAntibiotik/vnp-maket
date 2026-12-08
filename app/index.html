@@ -168,6 +168,9 @@
   .gal .dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
   .gal .dots i.a{background:var(--or1)}
   .tablet .gal .strip{height:300px}
+  /* Розділи в розробці: закриті, з позначкою */
+  .btn.dev{opacity:.6;position:relative;cursor:not-allowed;border-style:dashed}
+  .btn.dev .devb{position:absolute;top:8px;right:8px;font:700 11px/1 var(--txt);text-transform:none;letter-spacing:0;background:var(--black);color:var(--white);padding:4px 7px;border-radius:4px}
   /* Засоби пошуку, форми, чат */
   .tl{display:flex;gap:10px;align-items:center}
   .tl img,.tl .ph{width:64px;height:64px;flex:0 0 64px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px}
@@ -378,8 +381,8 @@
 <button class="btn" data-go="tools">Засоби пошуку<small>фото, ТТХ, рекомендації із застосування · без входу</small></button>
 <button class="btn" data-go="docs">СОП та інші документи<small>СОП, стандарти, настанови · без входу</small></button>
 <button class="btn js-lockable" data-go="calcs">Розрахунки<small>Р-1 – Р-6 · після входу</small></button>
-<button class="btn js-lockable" data-go="forms">Форми класифікації уражень<small>попередня, уточнена, остаточна · після входу</small></button>
-<button class="btn sec js-lockable" data-go="chat">Чат КЦ<small>зв’язок з координаційним центром · після входу</small></button>
+<button class="btn sec dev js-dev" type="button" aria-disabled="true">Форми класифікації уражень<span class="devb">В розробці</span><small>попередня, уточнена, остаточна</small></button>
+<button class="btn sec dev js-dev" type="button" aria-disabled="true">Чат КЦ<span class="devb">В розробці</span><small>зв’язок з координаційним центром</small></button>
 <button class="btn sec js-lockable js-authonly" data-go="journal">Журнал<small class="js-unsync">2 записи не синхронізовано</small></button>
 </div></div><div class="nav"><div data-go="home" class="a">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-search"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Пошук</span></div><div class="body"><input class="input" id="q" placeholder="Назва, позначення або маркування">
 <button class="btn sec" data-go="ident" style="margin-bottom:12px">Ідентифікація за ознаками<small>категорія, країна, матеріал, колір…</small></button>
@@ -628,6 +631,7 @@ const TOOLS=[
     document.querySelector('#tcard .js-tsop').onclick=()=>window.openSop&&openSop(t.sop,t.q);
     show('tool');}
   L.addEventListener('click',e=>{const c=e.target.closest('.js-tool');if(c)open(c.dataset.id);});
+  document.querySelectorAll('.js-dev').forEach(x=>x.addEventListener('click',()=>toast('Розділ у розробці')));
   document.getElementById('s-forms').addEventListener('click',e=>{const c=e.target.closest('.js-form');if(!c)return;
     document.getElementById('ftitle').textContent=c.dataset.t+' форма';document.getElementById('fname').textContent=c.dataset.t+' форма класифікації уражень';show('form');});
 })();
