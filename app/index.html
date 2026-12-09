@@ -1769,8 +1769,18 @@ const TOOLS=[
    L.scrollTop=L.scrollHeight;}
  function flush(){if(!navigator.onLine)return;let ch=false;M.forEach(m=>{if(m.q){m.q=0;ch=true;}});if(ch){save(M);render();}}
  window.addEventListener('online',flush);
- let rt=null;function reply(txt){clearTimeout(rt);rt=setTimeout(()=>{M.push({who:'КЦ · черговий',me:0,t:Date.now(),txt:txt});save(M);render();},2200);}
- function send(o){const m=Object.assign({who:'Я',me:1,t:Date.now(),q:navigator.onLine?0:1},o);M.push(m);save(M);render();
+ /* Звуки — системні: вхідне повідомлення поза екраном чату — системне сповіщення (звук і вібрація телефона);
+    на екрані чату й під час надсилання — коротка вібрація (Android). Власних звуків немає. */
+ function vib(p){try{navigator.vibrate&&navigator.vibrate(p);}catch(_){}}
+ function askNotif(){try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});}catch(_){}}
+ async function notifyIn(txt){
+   if(!document.hidden&&cur==='chat'){vib(30);return;}
+   if(!('Notification' in window)||Notification.permission!=='granted'){vib([30,60,30]);return;}
+   const o={body:txt,tag:'vnp-chat',renotify:true,icon:'icon-192.png',badge:'icon-192.png'};
+   try{const r=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(r){r.showNotification('КЦ ДСНС · Google Chat',o);return;}}catch(_){}
+   try{new Notification('КЦ ДСНС · Google Chat',o);}catch(_){vib([30,60,30]);}}
+ let rt=null;function reply(txt){clearTimeout(rt);rt=setTimeout(()=>{M.push({who:'КЦ · черговий',me:0,t:Date.now(),txt:txt});save(M);render();notifyIn(txt);},2200);}
+ function send(o){askNotif();const m=Object.assign({who:'Я',me:1,t:Date.now(),q:navigator.onLine?0:1},o);M.push(m);save(M);render();vib(15);
    if(m.q){toast('Немає мережі: надішлеться пізніше');return;}
    reply(o.card?'Дані отримано, взято на контроль. (умовна відповідь — демонстрація)':'Прийнято. (умовна відповідь — демонстрація)');}
  const inp=$('chatin');
