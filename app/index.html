@@ -606,7 +606,7 @@ function toast(t){const e=document.getElementById('toast');e.textContent=t;e.cla
 document.addEventListener('click',e=>{
  const back=e.target.closest('[data-back]');if(back){goBack();return;}
  const it=e.target.closest('.js-item');if(it&&it.dataset.name)document.querySelectorAll('.js-name').forEach(n=>n.textContent=it.dataset.name);
- {const g0=e.target.closest('[data-go="calcs"]');if(g0){calcItem=(cur==='card'&&curItem)?curItem:null;const n=document.getElementById('calcs-vnp');if(n)n.textContent=calcItem?' · '+calcItem.name:'';}}
+ {const g0=e.target.closest('[data-go="calcs"]');if(g0){calcItem=((cur==='card'||cur==='recs')&&curItem)?curItem:null;const n=document.getElementById('calcs-vnp');if(n)n.textContent=calcItem?' · '+calcItem.name:'';}}
  const c=e.target.closest('.js-calc');if(c&&window.calcPick)calcPick(c.dataset.t);
  const g=e.target.closest('[data-go]');if(g){const to=g.dataset.go;if(NEED.includes(to)&&!logged){show('login');return;}show(to);return;}
  const ch=e.target.closest('.js-chips .chip');if(ch){const was=ch.classList.contains('sel');ch.parentNode.querySelectorAll('.chip').forEach(x=>x.classList.remove('sel'));if(!was)ch.classList.add('sel');
