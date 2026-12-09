@@ -303,6 +303,18 @@
   .leaflet-container{font:12px/1.4 var(--txt)}
   .leaflet-control-attribution{font-size:10px}
   .toast{z-index:3000}
+
+.ph-btn{display:flex;align-items:center;gap:12px;text-align:left}
+.ph-btn .ph-ico{flex:none}
+.ph-ico{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.ph-drop{display:flex;align-items:center;justify-content:center;min-height:180px;border:1.5px dashed var(--black);border-radius:8px;margin-bottom:10px;cursor:pointer;overflow:hidden;background:var(--white);text-align:center}
+.ph-drop span{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px}
+.ph-drop small{color:var(--muted);font-size:12px}
+.ph-drop img{width:100%;max-height:320px;object-fit:contain;display:block}
+.ph-pc{margin-left:auto;flex:none;font:700 14px var(--txt);padding:4px 8px;border-radius:12px;background:var(--or1);color:#090909;align-self:center}
+.ph-spin{display:inline-block;width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:phs 1s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes phs{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.ph-spin{animation:none}}
 </style>
 <style id="app-css">
   html,body{height:100%;margin:0;background:#120E0A;overscroll-behavior:none}
@@ -446,9 +458,10 @@
 <button class="btn sec dev js-dev" type="button" aria-disabled="true">Чат КЦ<span class="devb">В розробці</span><small>зв’язок з координаційним центром</small></button>
 <button class="btn sec js-lockable js-authonly" data-go="journal">Журнал<small class="js-unsync">2 записи не синхронізовано</small></button>
 </div></div><div class="nav"><div data-go="home" class="a">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-search"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Пошук</span></div><div class="body"><input class="input" id="q" placeholder="Назва, позначення або маркування">
+<button class="btn sec js-lockable ph-btn" data-go="photo" style="margin-bottom:8px"><svg viewBox="0 0 24 24" aria-hidden="true" class="ph-ico"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Розпізнати за фото<small>модель на сервері ДСНС · після входу · потрібна мережа</small></span></button>
 <button class="btn sec" data-go="ident" style="margin-bottom:12px">Ідентифікація за ознаками<small>категорія, країна, матеріал, колір…</small></button>
 <div class="m" style="margin-bottom:8px" id="found"></div><div id="list" class="tiles"></div>
-<div class="stub" id="none" style="display:none">Збігів немає. Спробуйте <span style="text-decoration:underline;cursor:pointer" data-go="ident">ідентифікацію за ознаками</span>.</div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="a">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-ident"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Ідентифікація</span></div><div class="body"><div class="count" id="cnt"></div><div id="fgroups"></div><button class="btn" id="showc">Показати кандидатів</button><button class="btn sec" id="resetf">Скинути ознаки</button></div></div><div class="scr" id="s-cands"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Кандидати</span></div><div class="body"><div class="m" id="ccount" style="margin-bottom:8px"></div><div class="tiles" id="clist"></div><button class="btn sec" id="tocompare" style="margin-top:10px">Порівняти перші два</button></div></div><div class="scr" id="s-compare"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Порівняння</span></div><div class="body"><div class="row" style="align-items:stretch" id="cmp"></div></div></div><div class="scr" id="s-card"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span><span class="js-name">ВНП-001 (зразок)</span></span></div><div class="body"><div class="split"><div>
+<div class="stub" id="none" style="display:none">Збігів немає. Спробуйте <span style="text-decoration:underline;cursor:pointer" data-go="ident">ідентифікацію за ознаками</span>.</div></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="a">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-ident"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Ідентифікація</span></div><div class="body"><div class="count" id="cnt"></div><div id="fgroups"></div><button class="btn" id="showc">Показати кандидатів</button><button class="btn sec" id="resetf">Скинути ознаки</button></div></div><div class="scr" id="s-photo"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Розпізнати за фото</span></div><div class="body"><div class="stub"><b>ЗАГЛУШКА.</b> Модель розпізнавання ще не підключено. Результат нижче — умовний приклад з бази, а не розпізнавання.</div><div class="warn">Не наближайтеся до ВНП заради фото. Знімайте з безпечної відстані, не торкайтеся й не переміщуйте предмет.</div><label class="ph-drop" id="ph-drop"><input type="file" accept="image/*" capture="environment" id="ph-in" hidden><img id="ph-img" alt="Вибране фото" style="display:none"><span id="ph-hint"><svg viewBox="0 0 24 24" aria-hidden="true" class="ph-ico"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><b>Зробити фото або вибрати з галереї</b><small>JPG/PNG · на сервер надсилається зменшене фото без геоданих (EXIF)</small></span></label><button class="btn" id="ph-go" disabled>Надіслати на розпізнавання</button><div class="m" id="ph-st" aria-live="polite"></div><div id="ph-res"></div><div class="m" style="margin-top:10px">Як працюватиме: фото надсилається на сервер Системи в ЦОД ДСНС; відкрита модель порівнює його з фото карток довідника й повертає до 5 найсхожіших ВНП з оцінкою схожості. Остаточне рішення приймає фахівець.</div><button class="btn sec" data-go="ident">Ідентифікація за ознаками</button></div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="a">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div></div></div><div class="scr" id="s-cands"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Кандидати</span></div><div class="body"><div class="m" id="ccount" style="margin-bottom:8px"></div><div class="tiles" id="clist"></div><button class="btn sec" id="tocompare" style="margin-top:10px">Порівняти перші два</button></div></div><div class="scr" id="s-compare"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span>Порівняння</span></div><div class="body"><div class="row" style="align-items:stretch" id="cmp"></div></div></div><div class="scr" id="s-card"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span><span class="js-name">ВНП-001 (зразок)</span></span></div><div class="body"><div class="split"><div>
 <div class="warn"><b>УВАГА.</b> Ознаки небезпеки та заборонені дії – текст із картки (заглушка).</div>
 <div class="gal" id="cimg"></div>
 </div><div><div class="card kv1" id="ckv"></div>
@@ -542,7 +555,7 @@ const hist=[];
  settings:'<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'};
  document.querySelectorAll('.nav div[data-go]').forEach(d=>{const k=d.dataset.go;if(!I[k]||d.querySelector('.ni'))return;
   d.setAttribute('role','button');d.innerHTML='<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24">'+I[k]+'</svg></span><span class="nl">'+d.textContent+'</span>';});})();
-function navTab(id){return ['search','ident','cands','compare','card','recs'].includes(id)?'search':['journal','settings'].includes(id)?id:'home';}
+function navTab(id){return ['search','ident','photo','cands','compare','card','recs'].includes(id)?'search':['journal','settings'].includes(id)?id:'home';}
 function markNav(id){const t=navTab(id);document.querySelectorAll('.nav div[data-go]').forEach(d=>{const on=d.dataset.go===t;d.classList.toggle('a',on);if(on)d.setAttribute('aria-current','page');else d.removeAttribute('aria-current');});}
 /* «Назад»: стрілка, свайп від лівого краю, системна кнопка — через історію браузера */
 try{history.replaceState({scr:'home'},'');}catch(_){}
@@ -554,7 +567,7 @@ window.addEventListener('popstate',()=>{if(vEntry){vEntry=false;const v=document
 /* Встановлений застосунок (на весь екран) не має свайпу браузера — свій свайп від лівого краю */
 (function(){const sa=matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches||navigator.standalone;if(!sa)return;
  let x0=null,y0=0;document.addEventListener('touchstart',e=>{const t=e.touches[0];x0=(e.touches.length===1&&t.clientX<28)?t.clientX:null;y0=t.clientY;},{passive:true});
- document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0];if(t.clientX-x0>70&&Math.abs(t.clientY-y0)<60)goBack();x0=null;},{passive:true});})();let cur='home';let online=false;let logged=false;let unlocked=false;const NEED=['calcs','calc','journal','forms','form','chat'];
+ document.addEventListener('touchend',e=>{if(x0===null)return;const t=e.changedTouches[0];if(t.clientX-x0>70&&Math.abs(t.clientY-y0)<60)goBack();x0=null;},{passive:true});})();let cur='home';let online=false;let logged=false;let unlocked=false;const NEED=['photo','calcs','calc','journal','forms','form','chat'];
 function show(id,push=true){if(!document.getElementById('s-'+id))return;if(push&&cur!==id){hist.push(cur);try{history.pushState({scr:id},'');}catch(_){}}
  document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('act',s.id==='s-'+id));cur=id;markNav(id);
  document.querySelectorAll('.side a').forEach(a=>a.classList.toggle('cur',a.dataset.go===id));
@@ -1664,6 +1677,24 @@ const TOOLS=[
   window.openSop=(id,qq)=>{const go=()=>open(id,qq||'');if(IDX)go();else getJ('sop/index.json').then(j=>{IDX=j;go();});};
   document.getElementById('s-docs').addEventListener('click',e=>{const c=e.target.closest('.js-sop');if(c)open(c.dataset.id,q.value.trim().length>=3?q.value.trim():'');});
   document.querySelectorAll('#s-docs .js-doc').forEach(c=>c.addEventListener('click',()=>{if(typeof toast==='function')toast('Документ відкриється з пакета даних (заглушка)');}));
+})();
+</script>
+<script id="photo-js">
+/* Розпізнавання за фото — ЗАГЛУШКА: у застосунку фото надсилається на сервер Системи в ЦОД ДСНС (відкрита модель, пошук схожих фото карток) */
+(function(){const $=id=>document.getElementById(id);const inp=$('ph-in');if(!inp)return;let blob=null;
+ function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1024/Math.max(im.width,im.height)),c=document.createElement('canvas');
+   c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>ok({b,url:c.toDataURL('image/jpeg',.85)}),'image/jpeg',.85);};im.onerror=no;im.src=u;});}
+ inp.onchange=async()=>{const f=inp.files&&inp.files[0];if(!f)return;$('ph-res').innerHTML='';$('ph-st').textContent='';
+   try{const r=await shrink(f);blob=r.b;$('ph-img').src=r.url;$('ph-img').style.display='';$('ph-hint').style.display='none';$('ph-go').disabled=false;}catch(_){toast('Не вдалося відкрити фото');}};
+ $('ph-go').onclick=()=>{if(!blob)return;if(!navigator.onLine){$('ph-st').textContent='Немає мережі: розпізнавання виконується на сервері. Скористайтеся ідентифікацією за ознаками.';return;}
+   $('ph-go').disabled=true;$('ph-res').innerHTML='';$('ph-st').innerHTML='<span class="ph-spin"></span>Надсилання на сервер ДСНС і розпізнавання…';
+   setTimeout(()=>{/* умовний результат: 5 карток бази з убуванням «схожості» */
+     const n=VNP.length,s=(blob.size%997);const pick=[];for(let i=0;pick.length<Math.min(5,n);i++){const d=VNP[(s+i*7)%n];if(!pick.includes(d))pick.push(d);}
+     const pc=[82,64,51,37,22];
+     $('ph-st').innerHTML='<b>Умовний результат (заглушка).</b> Найсхожіші картки довідника:';
+     $('ph-res').innerHTML='<div class="tiles">'+pick.map((d,i)=>tile(d).replace(/<\/div><\/div>$/,'</div><span class="ph-pc">'+pc[i]+' %</span></div>')).join('')+'</div>'
+       +'<div class="m">Відкрийте картку й порівняйте ознаки. Якщо жодна не підходить — ідентифікація за ознаками або виклик фахівця.</div>';
+     $('ph-go').disabled=false;},1400);};
 })();
 </script>
 
