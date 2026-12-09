@@ -10,23 +10,32 @@ permissions:
   pages: write
   id-token: write
 
+# Не переривати публікацію, що вже йде (як в офіційному шаблоні GitHub Pages).
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
+  # Окрема задача збирання: пакет сайту встигає зареєструватися в GitHub
+  # до публікації. Раніше upload і deploy були в одній задачі, і deploy-pages
+  # іноді не бачив щойно завантажений пакет («Found 0 artifact(s)»).
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Підготувати сайт
+        run: mkdir _site && cp index.html .nojekyll _site/ && cp -r app _site/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - name: Підготувати сайт
-        run: mkdir _site && cp index.html .nojekyll _site/ && cp -r app _site/
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
