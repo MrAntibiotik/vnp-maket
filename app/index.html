@@ -282,8 +282,11 @@
   .cm-info{font-size:13px;line-height:1.45;margin:0 0 10px}
   .cm-zone{background:var(--or2);color:#fff;font-weight:700;font-size:15px;border-radius:6px;padding:6px 10px;margin-top:6px}
   .cm-hint{margin-bottom:8px;color:var(--ink)}
-  .cm-area{display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .cm-ab{display:flex;gap:6px;flex:none}
+  .cm-area{display:flex;flex-direction:column;gap:8px}
+  .cm-an .t{word-break:break-word}
+  .cm-ab{display:flex;gap:6px}
+  .cm-ab .chip{flex:1;min-height:40px;font-weight:700;cursor:pointer}
+  .cm-ab .cm-go{background:var(--or1)}
   #ctypes .chip{min-width:52px;min-height:40px;text-align:center;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer}
   .leaflet-container{font:12px/1.4 var(--txt)}
   .leaflet-control-attribution{font-size:10px}
@@ -1410,7 +1413,14 @@ svg.leaflet-image-layer.leaflet-interactive path {
     try{const a=(await (await caches.open(TC)).keys()).length,b=(await (await caches.open(TC+'-tmp')).keys()).length;let mb='';
       try{const e=await navigator.storage.estimate();mb=' Усі дані застосунку на пристрої (зокрема СОП): ≈ '+fmt(e.usage/1048576)+' МБ.';}catch(_){}
       el.textContent='На пристрої: збережені ділянки — '+a+' фрагм.; переглянуті місця (зберігаються автоматично, не більше 1500 фрагм., найстаріші видаляються) — '+b+' фрагм.'+mb;}catch(_){}}
-  function renderAreas(){const a=areas();badge();usage();$('cm-areas').innerHTML=a.length?a.map((x,i)=>'<div class="card cm-area"><div><div class="t">Ділянка '+(i+1)+'</div><div class="m">'+x.date+' · масштаби '+x.z0+'–'+x.z1+' · '+x.n+' фрагм.</div></div><div class="cm-ab"><button class="chip" data-show="'+i+'">Показати</button><button class="chip" data-del="'+i+'">Видалити</button></div></div>').join(''):'<div class="m">Збережених ділянок немає.</div>';}
+  function renderAreas(){const a=areas();badge();usage();
+    const ord=a.map((x,i)=>i).reverse();
+    $('cm-areas').innerHTML=a.length?'<div class="t" style="margin:10px 0 6px">Збережені ділянки ('+a.length+')</div>'+ord.map(i=>{const x=a[i],c=L.latLngBounds(x.b).getCenter();
+      return '<div class="card cm-area"><div class="cm-an"><div class="t">'+esc(x.name||('Ділянка '+(i+1)))+'</div>'
+        +'<div class="m">'+esc(x.date)+(x.time?' '+esc(x.time):'')+' · масштаби '+x.z0+'–'+x.z1+' · '+x.n+' фрагм.'+(x.kb?' · ≈ '+(x.kb<1024?Math.max(1,x.kb)+' КБ':fmt(x.kb/1024)+' МБ'):'')+'</div>'
+        +'<div class="m">Центр: '+c.lat.toFixed(5)+', '+c.lng.toFixed(5)+'</div></div>'
+        +'<div class="cm-ab"><button class="chip cm-go" data-show="'+i+'">Перейти</button><button class="chip" data-ren="'+i+'">Назва</button><button class="chip" data-del="'+i+'">Видалити</button></div></div>';}).join('')
+      :'<div class="m" style="margin-top:8px">Збережених ділянок немає.</div>';}
   $('cm-off').onclick=()=>{const p=$('cm-offp');p.style.display=p.style.display==='none'?'':'none';renderAreas();if(p.style.display!=='none')p.scrollIntoView({block:'nearest'});};
   let busy=false;
   $('cm-save').onclick=async()=>{
@@ -1419,15 +1429,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
     if(!navigator.onLine){toast('Немає мережі: збереження неможливе');return;}
     const z0=Math.max(10,Math.min(16,Math.floor(map.getZoom())-1)),z1=Math.min(18,z0+3),b=map.getBounds(),list=tiles(b,z0,z1);
     if(list.length>MAXT){toast('Ділянка завелика ('+list.length+' фрагм.): збільште масштаб');return;}
-    busy=true;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(_){}const cache=await caches.open(TC);let done=0,fail=0;const pr=$('cm-prog');
+    busy=true;let bytes=0;try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(_){}const cache=await caches.open(TC);let done=0,fail=0;const pr=$('cm-prog');
     const one=async u=>{try{if(!(await cache.match(u))){let r;try{r=await fetch(u+'?vnp=1',{mode:'cors',credentials:'omit'});}catch(_){r=await fetch(u,{mode:'no-cors'});}
-        if(r.ok||r.type==='opaque')await cache.put(u,r);else fail++;}}catch(_){fail++;}done++;pr.textContent='Збережено '+done+' з '+list.length+(fail?' · помилок: '+fail:'');};
+        if(r.ok){try{bytes+=(await r.clone().blob()).size;}catch(_){}}if(r.ok||r.type==='opaque')await cache.put(u,r);else fail++;}}catch(_){fail++;}done++;pr.textContent='Збережено '+done+' з '+list.length+(fail?' · помилок: '+fail:'');};
     const q=list.slice();await Promise.all([0,1,2,3].map(async()=>{while(q.length)await one(q.shift());}));
-    const a=areas();a.push({date:new Date().toLocaleDateString('uk-UA'),z0,z1,n:list.length-fail,b:[[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]]});setAreas(a);
+    const a=areas(),now=new Date();a.push({name:'Ділянка '+(a.length+1),date:now.toLocaleDateString('uk-UA'),time:now.toLocaleTimeString('uk-UA',{hour:'2-digit',minute:'2-digit'}),z0,z1,n:list.length-fail,kb:Math.round(bytes/1024),b:[[b.getSouth(),b.getWest()],[b.getNorth(),b.getEast()]]});setAreas(a);
     busy=false;renderAreas();toast(fail?'Збережено з помилками: '+fail:'Ділянку збережено для роботи без мережі');};
-  $('cm-areas').addEventListener('click',async e=>{const s=e.target.closest('[data-show]'),d=e.target.closest('[data-del]');const a=areas();
-    if(s){const x=a[+s.dataset.show];map.fitBounds(x.b);}
-    if(d){const i=+d.dataset.del,x=a[i];if('caches' in window){const c=await caches.open(TC);const keep=new Set();a.forEach((y,j)=>{if(j!==i)tiles(L.latLngBounds(y.b),y.z0,y.z1).forEach(u=>keep.add(u));});
+  $('cm-areas').addEventListener('click',async e=>{const s=e.target.closest('[data-show]'),d=e.target.closest('[data-del]'),n=e.target.closest('[data-ren]');const a=areas();
+    if(s){const x=a[+s.dataset.show];$('cm-offp').style.display='none';document.querySelector('#s-calc .body').scrollTop=0;map.fitBounds(x.b);toast('Показано: '+(x.name||'ділянку'));}
+    if(n){const i=+n.dataset.ren,x=a[i],v=prompt('Назва ділянки',x.name||('Ділянка '+(i+1)));if(v!==null&&v.trim()){x.name=v.trim().slice(0,60);setAreas(a);renderAreas();}}
+    if(d){const i=+d.dataset.del,x=a[i];if(!confirm('Видалити «'+(x.name||('Ділянка '+(i+1)))+'» з пристрою?'))return;
+      if('caches' in window){const c=await caches.open(TC);const keep=new Set();a.forEach((y,j)=>{if(j!==i)tiles(L.latLngBounds(y.b),y.z0,y.z1).forEach(u=>keep.add(u));});
         await Promise.all(tiles(L.latLngBounds(x.b),x.z0,x.z1).filter(u=>!keep.has(u)).map(u=>c.delete(u)));}
       a.splice(i,1);setAreas(a);renderAreas();toast('Ділянку видалено');}});
   $('cm-clear').onclick=async()=>{if(!confirm('Видалити всі збережені й переглянуті мапи з пристрою?'))return;
