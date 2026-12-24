@@ -535,6 +535,7 @@
 <div class="card"><div class="t">Автори</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Сергій ТАРАСОВ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Андрій ГУБЕНКО</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Максим УДОВЕНКО</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Руслан ДОРОШЕНКО</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Євген МАКАРОВ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Ігор ТОЛКУНОВ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Сергій СТЕПАНЧУК</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Олег СМИРНОВ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Олексій КОЖЕМ’ЯКА</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Юрій ДІДОВЕЦЬ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Денис ЗОЛОЧЕВСЬКИЙ</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Олексій ЛАЗОРЕНКО</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Петро ГЛАЗУН</div><div class="t" style="font-size:16px;padding:8px 0;border-top:1px solid var(--line)">Микола ШЕВЧУК</div></div>
 </div><div class="nav"><div data-go="home" class="">Головна</div><div data-go="search" class="">Пошук</div><div data-go="journal" class="js-authonly">Журнал</div><div data-go="settings" class="">Налаштування</div><div data-go="about" class="">Автори</div></div></div><div class="scr" id="s-model"><div class="status"><span>Пакет v12</span><span class="pill off js-mode">ОФЛАЙН</span></div><div class="bar"><span class="back" data-back>←</span><span id="m3t">3D-модель</span></div><div class="body">
 <div id="m3d" style="position:relative;height:58vh;min-height:280px;border:1px solid var(--line);border-radius:8px;background:var(--surf,var(--white));overflow:hidden"></div>
+<button class="btn sec" id="m3x" type="button" style="display:none;margin-top:8px">Розібрати</button>
 <div class="m" style="margin:8px 0 4px">Пальцем – обертати · двома пальцями – наблизити · двічі торкнутися – початковий вигляд</div>
 <div class="t" id="m3s" style="font-size:15px;margin:6px 0"></div>
 <div class="card" style="margin-top:8px"><div class="t" id="m3h">Ілюстративна модель</div><div class="m" id="m3g">Побудована за одним фото й ТТХ з картки. Частини, яких не видно на фото, домальовані. Для ідентифікації звіряйтеся з фото й характеристиками на картці.</div><div class="m" id="m3n" style="margin-top:6px"></div></div>
@@ -851,7 +852,10 @@ function fileModel(name){const M=window.VNP3DM[name],G=new T.Group();
     g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));
     g.setIndex(new T.BufferAttribute(P.i32?new Uint32Array(b(P.i)):new Uint16Array(b(P.i)),1));
     G.add(new T.Mesh(g,mat(parseInt(P.color.slice(1),16),.7,.05)));}
-  return {g:G,size:M.size,note:M.note};}
+  // розібраний вигляд: деталі розводяться вздовж вертикальної осі в порядку висоти, найнижча лишається на місці
+  const bx=new T.Box3().setFromObject(G),gap=(bx.max.y-bx.min.y)*.55;
+  const ps=G.children.map(o=>({o,y:new T.Box3().setFromObject(o).getCenter(new T.Vector3()).y})).sort((a,b)=>a.y-b.y);
+  return {g:G,size:M.size,note:M.note,parts:ps.map((p,k)=>({o:p.o,d:k*gap}))};}
 const MODELS={'ТМ-89':tm89,'ОФАБ-100-120':ofab,'ТБГ-7В':tbg};
 const F=()=>window.VNP3DM||{};
 window.VNP3D={has:n=>!!(F()[n]||MODELS[n]),make:n=>F()[n]?fileModel(n):MODELS[n]()};
@@ -868,7 +872,10 @@ window.VNP3D.view=function(el,name,opts){
   const d1=new T.DirectionalLight(0xffffff,1.1);d1.position.set(1,1.4,1.2);sc.add(d1);
   const d2=new T.DirectionalLight(0xffe2b3,.45);d2.position.set(-1.2,.4,-1);sc.add(d2);
   const m=window.VNP3D.make(name),g=m.g;sc.add(g);
-  const box=new T.Box3().setFromObject(g),c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3());g.position.sub(c);
+  const ex=m.parts&&m.parts.length>1?m.parts:null;let et=0;
+  const setE=t=>{et=t;if(ex)ex.forEach(p=>{p.o.position.y=p.d*t;});};
+  const box=new T.Box3().setFromObject(g);if(ex){setE(1);box.union(new T.Box3().setFromObject(g));setE(0);}
+  const c=box.getCenter(new T.Vector3()),sz=box.getSize(new T.Vector3());g.position.sub(c);
   const rad=sz.length()/2;
   const base=()=>{const v=16*Math.PI/180,h=Math.atan(Math.tan(v)*W()/H());return rad/Math.sin(Math.min(v,h))*.92;};
   const st={az:opts.az!=null?opts.az:.7,el:opts.el!=null?opts.el:.45,k:1};const st0=Object.assign({},st);
@@ -887,8 +894,13 @@ window.VNP3D.view=function(el,name,opts){
   const up=e=>{P.delete(e.pointerId);pd=0;};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',e=>{e.preventDefault();st.k=Math.max(.3,Math.min(3,st.k*(e.deltaY>0?1.12:1/1.12)));draw();},{passive:false});
   const ro=new ResizeObserver(()=>{r.setSize(W(),H());draw();});ro.observe(el);
+  let raf=0;
+  function anim(to,ms){cancelAnimationFrame(raf);const from=et,t0=performance.now();
+    const step=now=>{const k=Math.min(1,(now-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;setE(from+(to-from)*e);draw();if(k<1)raf=requestAnimationFrame(step);};raf=requestAnimationFrame(step);}
+  // при відкритті — показати, як модель збирається
+  if(ex&&!opts.keep){setE(1);setTimeout(()=>anim(0,1600),400);}
   draw();
-  return {size:m.size,note:m.note,destroy(){ro.disconnect();r.dispose();sc.traverse(o=>{if(o.geometry)o.geometry.dispose();});cv.remove();}};
+  return {size:m.size,note:m.note,canExplode:!!ex,exploded:()=>et>.5,explode(on){anim(on?1:0,1200);},destroy(){cancelAnimationFrame(raf);ro.disconnect();r.dispose();sc.traverse(o=>{if(o.geometry)o.geometry.dispose();});cv.remove();}};
 };
 })();
 
@@ -898,7 +910,9 @@ window.c3dSet=function(d){const b=document.getElementById('c3d');b.style.display
 document.getElementById('c3d').onclick=()=>{const d=curItem;if(!d||!VNP3D.has(d.name))return;
  document.getElementById('m3t').textContent='3D · '+d.name;show('model');
  requestAnimationFrame(()=>{if(m3v){m3v.destroy();m3v=null;}const el=document.getElementById('m3d');
-  try{m3v=VNP3D.view(el,d.name);document.getElementById('m3s').textContent=m3v.size;const ff=!!(window.VNP3DM||{})[d.name];document.getElementById('m3n').textContent=m3v.note||'';document.getElementById('m3h').textContent=ff?'Модель з 3D-файлу':'Ілюстративна модель';document.getElementById('m3g').style.display=ff?'none':'';}
+  try{m3v=VNP3D.view(el,d.name);document.getElementById('m3s').textContent=m3v.size;const ff=!!(window.VNP3DM||{})[d.name];document.getElementById('m3n').textContent=m3v.note||'';document.getElementById('m3h').textContent=ff?'Модель з 3D-файлу':'Ілюстративна модель';document.getElementById('m3g').style.display=ff?'none':'';
+   const x=document.getElementById('m3x');x.style.display=m3v.canExplode?'':'none';x.textContent='Розібрати';
+   x.onclick=()=>{const on=!m3v.exploded();m3v.explode(on);x.textContent=on?'Зібрати':'Розібрати';};}
   catch(e){el.innerHTML='<div class="m" style="padding:16px">Пристрій не підтримує 3D-перегляд (WebGL).</div>';}});};
 if(typeof curItem!=='undefined')c3dSet(curItem);
 </script>
